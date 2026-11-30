@@ -1,0 +1,59 @@
+{
+ "generated": "2026-11-30",
+ "machine": "windows",
+ "python": "3.14.9",
+ "note": "Dense = per 0.1 ns integration step; MPO = per CZ + 2x per-site T2 on bond-4 entangled states. Different units: compare scaling behaviour, not absolute race times.",
+ "dense_rk4_us_per_step": {
+  "2": 215.0,
+  "3": 327.9,
+  "4": 541.1,
+  "5": 1670.6,
+  "6": 25012.2,
+  "7": 83035.5
+ },
+ "dense_expm_us_per_step": {
+  "2": 635.4,
+  "3": 1728.8,
+  "4": 338877.8,
+  "5": 1713329.7,
+  "6": 23356313.6
+ },
+ "mpo_entangled": {
+  "2": {
+   "us_per_gate_step": 121.7,
+   "bond_before": 4,
+   "bond_after": 2
+  },
+  "3": {
+   "us_per_gate_step": 180.6,
+   "bond_before": 4,
+   "bond_after": 4
+  },
+  "4": {
+   "us_per_gate_step": 149.1,
+   "bond_before": 4,
+   "bond_after": 4
+  },
+  "5": {
+   "us_per_gate_step": 133.6,
+   "bond_before": 4,
+   "bond_after": 4
+  },
+  "6": {
+   "us_per_gate_step": 137.0,
+   "bond_before": 4,
+   "bond_after": 4
+  },
+  "7": {
+   "us_per_gate_step": 139.4,
+   "bond_before": 4,
+   "bond_after": 4
+  },
+  "8": {
+   "us_per_gate_step": 135.1,
+   "bond_before": 4,
+   "bond_after": 4
+  }
+ },
+ "segmented_N200_forward_pass_ms": 16.261
+}

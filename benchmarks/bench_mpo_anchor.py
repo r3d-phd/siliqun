@@ -22,11 +22,13 @@ import os
 import platform
 import sys
 
+import machine_stamp
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 os.chdir(REPO)
 
-EXPECTED_SWEEP_SHA = "65b05d4bac35c9c71fd0"  # benchmarks/bench_mpo_bond_sweep.py (committed 12-03)
+EXPECTED_SWEEP_SHA = "6ecd285af754c4d25b76"  # benchmarks/bench_mpo_bond_sweep.py (12-03: machine-state stamp added, metadata-only; anchor function unchanged)
 
 TAG = sys.argv[1] if len(sys.argv) > 1 else ""
 OUT = os.path.join(REPO, "benchmarks", "results",
@@ -51,10 +53,12 @@ def main() -> None:
                  "start). n=2..8 in one run for a single tight table column."),
         "us_per_gate_step": {},
     }
+    res["machine_state"] = machine_stamp.begin()
     for n in range(2, 9):
         t = original_cluster_anchor(n)
         res["us_per_gate_step"][str(n)] = round(t, 1)
         print(f"anchor bond4 n={n}: {t:9.1f} us", flush=True)
+    machine_stamp.finish(res["machine_state"])
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1)
     print("saved", OUT)

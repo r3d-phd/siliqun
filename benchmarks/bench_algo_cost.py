@@ -23,6 +23,8 @@ import platform
 import sys
 import time
 
+import machine_stamp
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 os.chdir(REPO)
@@ -133,6 +135,7 @@ def main() -> None:
                  "Different units: compare scaling behaviour, not absolute "
                  "race times."),
     }
+    res["machine_state"] = machine_stamp.begin()
     rk4 = {}
     for n in range(2, 8):
         rk4[n] = round(dense_rk4_us_per_step(n), 1)
@@ -163,6 +166,7 @@ def main() -> None:
 
     os.makedirs(OUT_DIR, exist_ok=True)
     out = os.path.join(OUT_DIR, f"algo_cost_{res['generated']}.json")
+    machine_stamp.finish(res["machine_state"])
     with open(out, "w") as f:
         json.dump(res, f, indent=1)
     print(f"saved {os.path.relpath(out, REPO)}")

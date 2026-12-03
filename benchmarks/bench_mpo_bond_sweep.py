@@ -27,6 +27,8 @@ import platform
 import sys
 import time
 
+import machine_stamp
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 os.chdir(REPO)
@@ -99,6 +101,7 @@ def main() -> None:
                  "bond4_anchor repeats the 2026-11-30 receipt protocol "
                  "(one round, max_bond_dim=32, natural bond-4 cluster)."),
     }
+    res["machine_state"] = machine_stamp.begin()
     cost, rounds, bond = {}, {}, {}
     for B in (4, 8, 16, 32):
         cost[str(B)], rounds[str(B)], bond[str(B)] = {}, {}, {}
@@ -118,6 +121,7 @@ def main() -> None:
         anchor[str(n)] = round(original_cluster_anchor(n), 1)
         print(f"anchor bond4 n={n}: {anchor[str(n)]:.1f} us (orig protocol)", flush=True)
     res["bond4_anchor_us_per_gate_step"] = anchor
+    machine_stamp.finish(res["machine_state"])
 
     os.makedirs(OUT_DIR, exist_ok=True)
     out = os.path.join(OUT_DIR, f"mpo_bond_sweep_{res['generated']}.json")

@@ -1,0 +1,10 @@
+# Environment pin for the benchmarks whose receipts the siliqun paper cites.
+# Measurements recorded 2026-11-30 / 2026-12-03 on: Python 3.14.9, numpy 2.5.4,
+# scipy 1.18.1 (Windows 11, desktop CPU). Re-runs on different versions or
+# machine state will not reproduce absolute values (see the 2026-12-03 anchor
+# saga: ~2x spread under background LLM load); scaling behaviour is the stable
+# quantity. Every receipt now carries a `machine_state` block
+# (benchmarks/machine_stamp.py) recording cpu/os/python/lib versions and
+# start/end CPU load for in-state comparison.
+numpy==2.5.4
+scipy==1.18.1

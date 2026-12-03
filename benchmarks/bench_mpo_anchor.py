@@ -28,7 +28,9 @@ os.chdir(REPO)
 
 EXPECTED_SWEEP_SHA = "65b05d4bac35c9c71fd0"  # benchmarks/bench_mpo_bond_sweep.py (committed 12-03)
 
-OUT = os.path.join(REPO, "benchmarks", "results", "mpo_anchor_2026-12-03.json")
+TAG = sys.argv[1] if len(sys.argv) > 1 else ""
+OUT = os.path.join(REPO, "benchmarks", "results",
+                   "mpo_anchor_2026-12-03" + ("-" + TAG if TAG else "") + ".json")
 
 
 def main() -> None:

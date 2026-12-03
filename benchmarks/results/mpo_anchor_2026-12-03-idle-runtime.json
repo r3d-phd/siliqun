@@ -1,0 +1,15 @@
+{
+ "generated": "2026-12-03",
+ "machine": "Windows-11-10.0.26300-SP0",
+ "python": "3.14.9",
+ "note": "us per gate step (CZ(0,1) + 2x per-site T2, t2=41e-6 s, best-of-20) on the natural bond-4 cluster state; identical protocol to bench_algo_cost.py (2026-11-30 receipt) and to bench_mpo_bond_sweep.py's bond4_anchor (sha-verified at start). n=2..8 in one run for a single tight table column.",
+ "us_per_gate_step": {
+  "2": 81.6,
+  "3": 90.5,
+  "4": 92.1,
+  "5": 94.7,
+  "6": 94.3,
+  "7": 95.1,
+  "8": 92.7
+ }
+}
